@@ -1,11 +1,11 @@
 
 const ROOT_DIV = document.getElementById('root');
-const score=document.getElementById('score');
-const best_score=document.getElementById('best-score');
+const score = document.getElementById('score');
+const best_score = document.getElementById('best-score');
 
 
-let Score=0;
-let bestScore=JSON.parse(localStorage.getItem('best')) || 0;
+let Score = 0;
+let bestScore = JSON.parse(localStorage.getItem('best')) || 0;
 
 
 function square(num, row, col) {
@@ -28,10 +28,10 @@ function boardsEqual(b1, b2) {
     return true;
 }
 
-function initializeBoard(){
-    for(let r=0;r<4;r++){
-        for(let c=0;c<4;c++){
-            board[r][c]=0;
+function initializeBoard() {
+    for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+            board[r][c] = 0;
         }
     }
 }
@@ -86,31 +86,31 @@ function load() {
 
     }
 
-    score.innerText=Score;
-    best_score.innerText=bestScore;
+    score.innerText = Score;
+    best_score.innerText = bestScore;
 
 
 
 }
 
-function setBestScore(){
-   
-    localStorage.setItem('best',JSON.stringify(bestScore))
+function setBestScore() {
+
+    localStorage.setItem('best', JSON.stringify(bestScore))
 }
 
-function updateScore(x){
-    Score+=x;
-    
-    score.innerText=Score;
-    if(bestScore<Score){
-        bestScore+=x;
-        best_score.innerText=Score;
+function updateScore(x) {
+    Score += x;
+
+    score.innerText = Score;
+    if (bestScore < Score) {
+        bestScore += x;
+        best_score.innerText = Score;
     }
     setBestScore()
 }
 
 function shiftDown() {
-    let count=0;
+    let count = 0;
     const oldBoard = board.map(row => [...row]);
     for (let c = 0; c < 4; c++) {
 
@@ -129,7 +129,7 @@ function shiftDown() {
 
                 } else {
                     if (a == b) {
-                        count+=a;
+                        count += a;
                         newCol[i] = a + b;
                         i--;
                         a = board[r][c];
@@ -149,7 +149,7 @@ function shiftDown() {
         if (a !== 0) {
             if (b != 0) {
                 if (a == b) {
-                    count+=a;
+                    count += a;
                     newCol[i] = a + b;
                     i--;
                 } else {
@@ -170,13 +170,13 @@ function shiftDown() {
         }
 
     }
-    updateScore(2*count);
+    updateScore(2 * count);
     load();
     return !boardsEqual(oldBoard, board);
 }
 
 function shiftUp() {
-    let count=0;
+    let count = 0;
     const oldBoard = board.map(row => [...row]);
 
     for (let c = 0; c < 4; c++) {
@@ -196,7 +196,7 @@ function shiftUp() {
 
                 } else {
                     if (a == b) {
-                        count+=a;
+                        count += a;
                         newCol[i] = a + b;
                         i++;
                         a = board[r][c];
@@ -216,7 +216,7 @@ function shiftUp() {
         if (a !== 0) {
             if (b != 0) {
                 if (a == b) {
-                    count+=a;
+                    count += a;
                     newCol[i] = a + b;
                     i++;
                 } else {
@@ -247,13 +247,13 @@ function shiftUp() {
 
 
     }
-    updateScore(2*count);
+    updateScore(2 * count);
     load();
     return !boardsEqual(oldBoard, board);
 }
 
 function shiftLeft() {
-    let count=0;
+    let count = 0;
     const oldBoard = board.map(row => [...row]);
     for (let r = 0; r < 4; r++) {
 
@@ -272,7 +272,7 @@ function shiftLeft() {
 
                 } else {
                     if (a == b) {
-                        count+=a;
+                        count += a;
                         newRow[i] = a + b;
                         i++;
                         a = board[r][c];
@@ -292,7 +292,7 @@ function shiftLeft() {
         if (a !== 0) {
             if (b != 0) {
                 if (a == b) {
-                    count+=a;
+                    count += a;
                     newRow[i] = a + b;
                     i++;
                 } else {
@@ -318,13 +318,13 @@ function shiftLeft() {
 
 
     }
-    updateScore(2*count);
+    updateScore(2 * count);
     load();
     return !boardsEqual(oldBoard, board);
 }
 
 function shiftRight() {
-    let count=0;
+    let count = 0;
     const oldBoard = board.map(row => [...row]);
     for (let r = 0; r < 4; r++) {
 
@@ -343,7 +343,7 @@ function shiftRight() {
 
                 } else {
                     if (a == b) {
-                        count+=a;
+                        count += a;
                         newRow[i] = a + b;
                         i--;
                         a = board[r][c];
@@ -363,7 +363,7 @@ function shiftRight() {
         if (a !== 0) {
             if (b != 0) {
                 if (a == b) {
-                    count+=a;
+                    count += a;
                     newRow[i] = a + b;
                     i--;
                 } else {
@@ -389,7 +389,7 @@ function shiftRight() {
 
 
     }
-    updateScore(2*count);
+    updateScore(2 * count);
     load();
     return !boardsEqual(oldBoard, board);
 }
@@ -401,7 +401,7 @@ function restart() {
             board[r][c] = 0;
         }
     }
-    Score=0;
+    Score = 0;
     load()
     start()
 }
@@ -435,7 +435,7 @@ function generate() {
 
             alert('YOU LOSE')
             setBestScore();
-            Score=0;
+            Score = 0;
             restart();
         }
 
@@ -445,6 +445,47 @@ function generate() {
 
     board[empty[cell][0]][empty[cell][1]] = 2;
     load();
+}
+
+function onTouchStart(event) {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+}
+
+function onTouchMove(event) {
+    moveX = event.touches[0].clientX;
+    moveY = event.touches[0].clientY;
+}
+
+function onTouchEnd(event) {
+    const diffX = startX - moveX;
+    const diffY = startY - moveY;
+    let changed = false;
+    if (Math.abs(diffX) > Math.abs(diffY)) { // Horizontal swipe
+        if (diffX > 0) {
+            changed = shiftLeft();
+        } else {
+            changed = shiftRight();
+        }
+    } else { // Vertical swipe
+        if (diffY > 0) {
+            changed = shiftUp();
+        } else {
+            changed = shiftDown();
+        }
+    }
+
+
+    if (changed) {
+        generate();
+    } else {
+        if (!canMove()) {
+            alert('YOU LOSE');
+            setBestScore();
+            Score = 0;
+            restart();
+        }
+    }
 }
 
 window.addEventListener('keydown', (e) => {
@@ -476,12 +517,16 @@ window.addEventListener('keydown', (e) => {
         if (!canMove()) {
             alert('YOU LOSE');
             setBestScore();
-            Score=0;
+            Score = 0;
             restart();
         }
     }
 
 })
+
+window.addEventListener('touchstart', onTouchStart)
+window.addEventListener('touchmove', onTouchMove)
+window.addEventListener('touchend', onTouchEnd)
 
 renderBoard();
 start();
