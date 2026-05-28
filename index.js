@@ -455,6 +455,7 @@ function onTouchStart(event) {
 function onTouchMove(event) {
     moveX = event.touches[0].clientX;
     moveY = event.touches[0].clientY;
+    event.preventDefault();
 }
 
 function onTouchEnd(event) {
@@ -471,7 +472,9 @@ function onTouchEnd(event) {
         if (diffY > 0) {
             changed = shiftUp();
         } else {
+            
             changed = shiftDown();
+            
         }
     }
 
@@ -525,7 +528,7 @@ window.addEventListener('keydown', (e) => {
 })
 
 window.addEventListener('touchstart', onTouchStart)
-window.addEventListener('touchmove', onTouchMove)
+window.addEventListener('touchmove', onTouchMove,{passive:false})
 window.addEventListener('touchend', onTouchEnd)
 
 renderBoard();
