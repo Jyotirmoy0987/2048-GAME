@@ -15,7 +15,6 @@ body {
 .main{
     display:flex;
     flex-direction:column;
-    
     gap: 10px;
 
 }
@@ -68,58 +67,12 @@ body {
     color: white;
     font-size: 15px;
 }
-.cell {
-    background-color: #CDC1B4;
-    width: 100px;
-    height: 100px;
-    display: flex;
-}
-
-#root {
-    width: fit-content;
-    padding: 15px;
-    padding-bottom: 0px;
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
-    background-color: #BBADA0;
-}
 
 
 
-.rowDiv {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 15px;
 
-}
 
-.number {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    font-size: 3em;
-    font-weight: bold;
-    text-align: center;
-    font-family: "Sansation";
-    /* transition: transform 0.15s ease, opacity 0.15s ease;
-    animation: pop 1s ease; */
-}
 
-/* @keyframes pop {
-    0% {
-
-        transform: scale(1);
-        transform: translateY(-100px);
-        opacity: 0.4;
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-} */
 
 .class2 {
     background-color: #EEE4DA;
@@ -174,4 +127,83 @@ body {
 .class2048 {
     background-color: #EDC22E;
     color: white
+}
+
+
+
+#root {
+    width: fit-content;
+    padding: 15px;
+    padding-bottom: 0px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    background-color: #BBADA0;
+}
+
+.cell {
+    background-color: #CDC1B4;
+    width: 100px;
+    height: 100px;
+    display: flex;
+}
+
+.rowDiv {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+
+}
+
+
+.number {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    font-size: 3em;
+    font-weight: bold;
+    text-align: center;
+    font-family: "Sansation";
+    /* transition: transform 0.15s ease, opacity 0.15s ease;
+    animation: pop 1s ease; */
+}
+
+
+
+@media (max-width:700px){
+    body{
+        background-color: black;
+    }
+
+    #root{
+        min-width: 200px;
+        min-height: 200px;
+    }
+    .cell{
+        width: 50px;
+        height: 50px;
+    }
+
+    .main{
+        gap:20px;
+        align-items: center;
+    }
+
+    .btn-div{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .number{
+        font-size:2em;
+    }
+
+  
+    
+
+   
+    
+
+
 }
