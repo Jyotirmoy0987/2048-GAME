@@ -1,0 +1,177 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: Montserrat;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    
+}
+.main{
+    display:flex;
+    flex-direction:column;
+    
+    gap: 10px;
+
+}
+
+.upper-div{
+    display: flex;
+    justify-content: end;
+    gap: 10px;
+}
+
+.score-div{
+    display: flex;
+    flex-direction: column;
+    background-color: #BBADA0;
+    color: white;
+    width: fit-content;
+    padding: 10px 20px;
+    align-items: center;
+    gap:2px;
+
+}
+#score,#best-score{
+    font-size: 20px;
+    font-weight: 900;
+    
+}
+.btn-div{
+    display: flex;
+    justify-content:space-between ;
+    align-items: center; 
+}
+
+.btn-div p{
+    
+    color:#776E65;
+}
+.btn-div span{
+    font-weight: bold;
+    font-size: 15px;
+    color: #776E80;
+}
+
+
+#new-game-btn{
+    width: fit-content;
+    height: fit-content;
+    padding: 10px 20px;
+    background-color: #8F7A66;
+    border: none;
+    color: white;
+    font-size: 15px;
+}
+.cell {
+    background-color: #CDC1B4;
+    width: 100px;
+    height: 100px;
+    display: flex;
+}
+
+#root {
+    width: fit-content;
+    padding: 15px;
+    padding-bottom: 0px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    background-color: #BBADA0;
+}
+
+
+
+.rowDiv {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+
+}
+
+.number {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    font-size: 3em;
+    font-weight: bold;
+    text-align: center;
+    font-family: "Sansation";
+    /* transition: transform 0.15s ease, opacity 0.15s ease;
+    animation: pop 1s ease; */
+}
+
+/* @keyframes pop {
+    0% {
+
+        transform: scale(1);
+        transform: translateY(-100px);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+} */
+
+.class2 {
+    background-color: #EEE4DA;
+    color: #776E65;
+}
+
+.class4 {
+    background-color: #EDE0C8;
+    color: #776E65;
+}
+
+.class8 {
+    background-color: #F2B179;
+    color: white;
+}
+
+.class16 {
+    background-color: #F59563;
+    color: white
+}
+
+.class32 {
+    background-color: #F67C5F;
+    color: white
+}
+
+.class64 {
+    background-color: #F65E3B;
+    color: white
+}
+
+.class128 {
+    background-color: #EDCF72;
+    color: white
+}
+
+.class256 {
+    background-color: #EDCC61;
+    color: white
+}
+
+.class512 {
+    background-color: #EDC850;
+    color: white
+}
+
+.class1024 {
+    background-color: #EDC53F;
+    color: white
+}
+
+.class2048 {
+    background-color: #EDC22E;
+    color: white
+}
